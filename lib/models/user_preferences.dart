@@ -1,23 +1,24 @@
 class UserPreferences {
-  final String displayName;
-  final bool showCompletedTasks;
+  final int dailyTargetMinutes;
+  final bool reminderEnabled;
 
   const UserPreferences({
-    required this.displayName,
-    required this.showCompletedTasks,
+    required this.dailyTargetMinutes,
+    required this.reminderEnabled,
   });
 
-  const UserPreferences.defaults()
-      : displayName = 'Mahasiswa Teknik Informatika',
-        showCompletedTasks = true;
+  static const defaults = UserPreferences(
+    dailyTargetMinutes: 30,
+    reminderEnabled: false,
+  );
 
   UserPreferences copyWith({
-    String? displayName,
-    bool? showCompletedTasks,
+    int? dailyTargetMinutes,
+    bool? reminderEnabled,
   }) {
     return UserPreferences(
-      displayName: displayName ?? this.displayName,
-      showCompletedTasks: showCompletedTasks ?? this.showCompletedTasks,
+      dailyTargetMinutes: dailyTargetMinutes ?? this.dailyTargetMinutes,
+      reminderEnabled: reminderEnabled ?? this.reminderEnabled,
     );
   }
 }

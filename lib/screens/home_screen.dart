@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/sample_data.dart';
 import '../widgets/feature_card.dart';
+import 'external_task_screen.dart';
 import 'profile_screen.dart';
 import 'schedule_screen.dart';
 import 'task_screen.dart';
@@ -46,6 +47,19 @@ class HomeScreen extends StatelessWidget {
           Navigator.of(context).push(
             MaterialPageRoute<void>(
               builder: (_) => const ProfileScreen(),
+            ),
+          );
+        },
+      ),
+      FeatureCard(
+        title: 'Tugas Eksternal',
+        subtitle: 'Ambil daftar tugas dari REST API',
+        icon: Icons.cloud_download_rounded,
+        accentColor: Colors.purple,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const ExternalTaskScreen(),
             ),
           );
         },

@@ -30,6 +30,8 @@ class _ExternalTaskScreenState extends State<ExternalTaskScreen> {
     });
 
     try {
+      await Future.delayed(const Duration(seconds: 3));
+      
       final todos = await _service.fetchTodos();
 
       if (!mounted) return;
